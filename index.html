@@ -1,3 +1,5 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rechenreise mit Luna</title>
 <link rel="icon" type="image/png" sizes="32x32" href="img/icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="img/icons/favicon-64.png">
@@ -156,7 +158,7 @@ main{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding-block:20
 
 /* Ballons */
 .balloons{display:flex;justify-content:center;align-items:flex-end;gap:clamp(10px,3vw,28px);flex-wrap:wrap;min-height:230px;padding-top:10px}
-.balloon{position:relative;width:clamp(96px,17vw,128px);height:clamp(118px,21vw,150px);border:0;border-radius:50% 50% 47% 47%/55% 55% 45% 45%;font-family:var(--f-display);font-weight:800;font-size:clamp(1.25rem,3vw,1.7rem);color:#fff;animation:bob 2.6s ease-in-out infinite;animation-delay:var(--d);margin-bottom:46px;box-shadow:inset -10px -12px 0 rgba(0,0,0,.12)}
+.balloon{position:relative;width:clamp(96px,17vw,128px);height:clamp(118px,21vw,150px);border:0;border-radius:50% 50% 47% 47%/55% 55% 45% 45%;font-family:var(--f-display);font-weight:800;font-size:clamp(1.25rem,3vw,1.7rem);color:#fff;animation:bob calc(2.6s / var(--spd,1)) ease-in-out infinite;animation-delay:calc(var(--d) / var(--spd,1));margin-bottom:46px;box-shadow:inset -10px -12px 0 rgba(0,0,0,.12)}
 .balloon::before{content:"";position:absolute;top:16%;left:20%;width:18%;height:22%;border-radius:50%;background:rgba(255,255,255,.45)}
 .balloon::after{content:"";position:absolute;left:50%;bottom:-44px;width:2px;height:40px;background:#8D90B5}
 .balloon span{position:relative;text-shadow:0 2px 0 rgba(0,0,0,.18)}
@@ -172,6 +174,12 @@ main{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding-block:20
 .fall-bone svg{width:100%;height:auto;filter:drop-shadow(0 4px 0 rgba(30,27,75,.15))}
 .fall-bone span{position:absolute;font-family:var(--f-display);font-weight:800;font-size:1.4rem;color:var(--ink)}
 .fall-bone.caught{transition:transform .3s;transform:scale(1.4)!important}
+.speedbar{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.speedbar .btn{padding:8px 16px;font-size:1rem;display:inline-flex;align-items:center;gap:6px}
+.speedbar .btn:disabled{opacity:.45}
+.speedbar .lvl{display:flex;gap:5px;align-items:center}
+.speedbar .lvl i{width:12px;height:12px;border-radius:50%;background:#DDE3EF}
+.speedbar .lvl i.on{background:var(--tuerkis)}
 .tip{margin:0;text-align:center;color:var(--ink-soft);font-weight:800}
 
 /* Vergleichen / Stimmt */
@@ -220,7 +228,7 @@ main{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding-block:20
 .sheet .hint svg{width:28px;height:28px;flex:none}
 .sheet .explain{color:var(--ink-soft);font-weight:700;margin:0}
 .modal{position:fixed;inset:0;z-index:60;background:rgba(30,27,75,.45);display:grid;place-items:center;padding:20px max(16px,env(safe-area-inset-right,0px)) 20px max(16px,env(safe-area-inset-left,0px));animation:fade .2s}
-.modal .box{background:var(--card);border-radius:32px;padding:26px;max-width:520px;width:100%;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center;animation:popin .45s cubic-bezier(.3,1.5,.5,1)}
+.modal .box{background:var(--card);border-radius:32px;padding:26px;max-width:520px;width:100%;max-height:calc(100dvh - 40px);overflow-y:auto;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center;animation:popin .45s cubic-bezier(.3,1.5,.5,1)}
 @keyframes popin{from{transform:scale(.6);opacity:0}}
 .modal h2{font-size:2.1rem;color:var(--lila)}
 .modal .trophy-show{width:min(260px,70vw)}
@@ -321,6 +329,32 @@ main{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding-block:20
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Rechtschreibung */
+.gapword{font-family:var(--f-display);font-weight:800;font-size:clamp(2.4rem,7vw,4rem);text-align:center;color:var(--ink);letter-spacing:.02em;line-height:1.35}
+.gapword.sent{font-size:clamp(1.6rem,4.4vw,2.4rem)}
+.gap{display:inline-grid;place-items:center;min-width:1.05em;height:1.15em;margin:0 .05em;border-radius:14px;border:4px dashed var(--lila);color:var(--lila);vertical-align:-.12em;line-height:1;transition:background .2s}
+.gap.filled{border-style:solid;background:var(--lila-hell)}
+.letter-row{display:flex;justify-content:center;gap:22px;flex-wrap:wrap}
+.letter-row .btn{min-width:130px;font-size:2.8rem;font-family:var(--f-display);padding:6px 30px;line-height:1.2}
+.emoji-pic{font-size:clamp(3.4rem,10vw,5.2rem);text-align:center;line-height:1.1}
+.hl{color:var(--lila);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.abz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.abz{background:var(--card);border-radius:22px;padding:14px 10px;text-align:center;box-shadow:0 6px 16px rgba(30,27,75,.07)}
+.abz svg{width:86px;height:106px}
+.abz h4{margin:.2em 0 0;font-family:var(--f-display);font-size:1.1rem}
+.abz p{margin:.2em 0 0;font-size:.85rem;color:var(--ink-soft);font-weight:700}
+.abz.locked svg{opacity:.6}.abz.locked h4{color:var(--ink-soft)}
+.new-abz{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.new-abz .one{display:flex;gap:8px;align-items:center;background:#FFF8E1;border-radius:18px;padding:4px 12px 4px 6px;font-weight:800;text-align:left;font-size:.95rem;line-height:1.2}
+.new-abz svg{width:44px;height:54px}
+.new-abz small{display:block;color:var(--ink-soft);font-weight:700}
+.lesson-card.soon{opacity:.62;cursor:default}.lesson-card.soon:hover{transform:none}
+.soon-ic{width:100%;max-width:150px;aspect-ratio:252/312;align-self:center;border-radius:20px;display:grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:3rem;color:var(--lila);background:repeating-linear-gradient(45deg,var(--lila-hell),var(--lila-hell) 10px,#F5F2FF 10px,#F5F2FF 20px)}
+.csent{font-family:var(--f-display);font-weight:800;font-size:clamp(1.45rem,4vw,2.2rem);line-height:2.1;text-align:center;color:var(--ink)}
+.cslot{display:inline-grid;place-items:center;width:38px;height:50px;border:3px dashed #C9D4EA;border-radius:12px;background:#fff;vertical-align:middle;margin:0 5px;padding:0;font:inherit;color:var(--lila);line-height:1}
+.cslot.on{border:3px solid var(--lila);background:var(--lila-hell)}.cslot.on::after{content:",";font-size:2.2rem;margin-top:-14px}
+.shelf-h{margin:26px 0 12px;font-size:1.7rem}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -526,6 +560,8 @@ const ICON={
  coin:c=>`<svg viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="50" r="40" fill="${c}"/><circle cx="50" cy="50" r="30" fill="none" stroke="#fff" stroke-width="5" opacity=".6"/><text x="50" y="66" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="46" fill="#fff">€</text></svg>`,
  plusminus:c=>`<svg viewBox="0 0 100 100" width="100" height="100"><path d="M30 14v40M10 34h40M58 74h34" stroke="${c}" stroke-width="12" stroke-linecap="round"/></svg>`,
  times:c=>`<svg viewBox="0 0 100 100" width="100" height="100"><path d="M24 24 L76 76 M76 24 L24 76" stroke="${c}" stroke-width="14" stroke-linecap="round"/></svg>`,
+ punct:c=>`<svg viewBox="0 0 100 100" width="100" height="100"><text x="50" y="72" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="62" fill="${c}">.,?!</text></svg>`,
+ stretch:c=>`<svg viewBox="0 0 100 100" width="100" height="100"><text x="50" y="52" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="44" fill="${c}">Aa</text><path d="M14 76H86M14 76l12-10M14 76l12 10M86 76l-12-10M86 76l-12 10" stroke="${c}" stroke-width="8" stroke-linecap="round" fill="none"/></svg>`,
  divide:c=>`<svg viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="26" r="11" fill="${c}"/><circle cx="50" cy="74" r="11" fill="${c}"/></svg>`
 };
 const MODES={
@@ -535,6 +571,8 @@ const MODES={
  compare:['Größer oder kleiner','#EDE9FE',`<svg viewBox="0 0 40 40"><path d="M16 10 L6 20 L16 30 M24 10 L34 20 L24 30" stroke="#7C3AED" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`],
  tf:['Stimmt das?','#DCFCE7',`<svg viewBox="0 0 40 40"><path d="M8 21 L17 30 L33 10" stroke="#15803D" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`],
  line:['Zahlenstrahl-Sprung','#DBEAFE',`<svg viewBox="0 0 40 40"><path d="M3 28H37M8 23v10M20 23v10M32 23v10" stroke="#2563EB" stroke-width="3" stroke-linecap="round"/><path d="M20 20 C12 12 12 4 20 4 C28 4 28 12 20 20Z" fill="#7C3AED"/></svg>`],
+ comma:['Komma setzen','#CCFBF1',`<svg viewBox="0 0 40 40"><rect x="3" y="14" width="12" height="8" rx="3" fill="#14B8A6"/><rect x="25" y="14" width="12" height="8" rx="3" fill="#14B8A6"/><path d="M20 22 q3 0 2 5 q-1 4 -4 6" stroke="#7C3AED" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`],
+ letters:['Buchstaben-Wahl','#EDE9FE',`<svg viewBox="0 0 40 40"><rect x="4" y="8" width="14" height="24" rx="4" fill="#7C3AED"/><rect x="22" y="8" width="14" height="24" rx="4" fill="none" stroke="#7C3AED" stroke-width="3" stroke-dasharray="4 3"/></svg>`],
  wallet:['Kaufladen','#DCFCE7',`<svg viewBox="0 0 40 40"><circle cx="14" cy="22" r="10" fill="#F2C94C" stroke="#B88A12" stroke-width="2"/><circle cx="27" cy="20" r="10" fill="#D9DEE6" stroke="#8E97A6" stroke-width="2"/><circle cx="27" cy="20" r="6" fill="#F2C94C"/></svg>`]
 };
 const starRow=(n,size=22)=>[1,2,3].map(i=>`<svg viewBox="0 0 24 24" width="${size}" height="${size}" style="animation-delay:${i*.15}s"><use href="#star" fill="${i<=n?'#FFC83D':'#DDE3EF'}"/></svg>`).join('');
@@ -827,6 +865,95 @@ const TERMS3={
    life:['Gummibärchen gerecht mit Freunden teilen','Mannschaften mit gleich vielen Kindern bilden','Eine Pizza in gleich große Stücke schneiden']}
 };
 LESSONS3.forEach(L=>Object.assign(L,TERMS3[L.id]));
+/* ---------- Deutsch Klasse 4: Rechtschreibung ---------- */
+const PAIR={d:'t',t:'d',g:'k',k:'g',b:'p',p:'b'};
+const hl=s=>s.replace(/\[(.)\]/g,'<b class="hl">$1</b>');
+const W_DT=['Hun_|d|die Hun[d]e|🐕','Wal_|d|die Wäl[d]er|🌲','Kin_|d|die Kin[d]er|🧒','Bil_|d|die Bil[d]er|🖼️','Pfer_|d|die Pfer[d]e|🐎','Klei_|d|die Klei[d]er|👗','Hem_|d|die Hem[d]en|👕','Stran_|d|die Strän[d]e|🏖️','Mon_|d|die Mon[d]e|🌙','Lie_|d|die Lie[d]er|🎵','Aben_|d|die Aben[d]e|🌆','Mun_|d|die Mün[d]er|👄','Hel_|d|die Hel[d]en|🦸','Schil_|d|die Schil[d]er|🪧','run_|d|der run[d]e Ball|⚽','wil_|d|das wil[d]e Pferd|🐎',
+ 'Zel_|t|die Zel[t]e|⛺','Hu_|t|die Hü[t]e|🎩','Bro_|t|die Bro[t]e|🍞','Boo_|t|die Boo[t]e|⛵','Lich_|t|die Lich[t]er|💡','Wor_|t|die Wör[t]er|💬','Pake_|t|die Pake[t]e|📦','Hef_|t|die Hef[t]e|📒','Wurs_|t|die Würs[t]e|🌭','Mona_|t|die Mona[t]e|📅','kal_|t|das kal[t]e Eis|🧊','bun_|t|die bun[t]e Blume|🌈','lau_|t|die lau[t]e Musik|📢'];
+const W_GK=['Ber_|g|die Ber[g]e|⛰️','Zu_|g|die Zü[g]e|🚆','We_|g|die We[g]e|🛤️','Ta_|g|die Ta[g]e|☀️','Zwer_|g|die Zwer[g]e|🧙','Flu_|g|die Flü[g]e|✈️','Bur_|g|die Bur[g]en|🏰','Köni_|g|die Köni[g]e|👑','Kru_|g|die Krü[g]e|🏺','Sie_|g|die Sie[g]e|🏆','klu_|g|die klu[g]e Eule|🦉','lan_|g|die lan[g]e Schlange|🐍',
+ 'Schran_|k|die Schrän[k]e|🗄️','Ban_|k|die Bän[k]e|🪑','Geschen_|k|die Geschen[k]e|🎁','Geträn_|k|die Geträn[k]e|🥤','star_|k|der star[k]e Löwe|💪','kran_|k|das kran[k]e Kind|🤒','flin_|k|die flin[k]e Maus|🐭','schlan_|k|die schlan[k]e Giraffe|🦒'];
+const W_BP=['Kor_|b|die Kör[b]e|🧺','Die_|b|die Die[b]e|🦹','Sie_|b|die Sie[b]e|🥣','Kal_|b|die Käl[b]er|🐄','Sta_|b|die Stä[b]e|🪄','Stau_|b|stau[b]ig|🧹','gel_|b|die gel[b]e Banane|🍌','hal_|b|der hal[b]e Apfel|🍎','lie_|b|der lie[b]e Hund|❤️',
+ 'Ty_|p|die Ty[p]en|🧑','Reze_t|p|die Reze[p]te|📝','plum_|p|der plum[p]e Bär|🐻'];
+const W_VERB=['Luna grä_t ein Loch.|b|gra[b]en|🐕','Der Vogel flie_t weg.|g|flie[g]en|🐦','Mama sa_t: „Komm her!“|g|sa[g]en|💬','Das Pflaster kle_t gut.|b|kle[b]en|🩹','Tom schrei_t einen Brief.|b|schrei[b]en|✉️','Die Katze lie_t in der Sonne.|g|lie[g]en|🐈','Die Lehrerin lo_t uns.|b|lo[b]en|⭐','Opa trä_t die Tasche.|g|tra[g]en|👜','Lena ü_t Klavier.|b|ü[b]en|🎹','Der Fisch le_t im Wasser.|b|le[b]en|🐟',
+ 'Lisa win_t zum Abschied.|k|win[k]en|👋','Ben den_t lange nach.|k|den[k]en|🤔','Sie trin_t Apfelsaft.|k|trin[k]en|🧃','Er schen_t mir ein Buch.|k|schen[k]en|🎁','Ich fan_ den Schlüssel.|d|wir fan[d]en|🔑','Das Kind stan_ am Tor.|d|die Kinder stan[d]en|⚽','Er hiel_ den Ball fest.|t|sie hiel[t]en|🏐'];
+const parseW=s=>{const [g,L,ext,em]=s.split('|');return{g,L,ext,em,word:g.replace('_',L),wrong:g.replace('_',PAIR[L])}};
+const H_VERL='Am Wortende klingen b, d und g oft wie p, t und k. Verlängere das Wort: Bei Nomen die Mehrzahl (Hund → Hunde), bei Adjektiven ein Nomen dahinter (gelb → die gelbe Banane), bei Verben die Grundform (er gräbt → graben). Dann hörst du den richtigen Buchstaben.';
+const exVerl=w=>`Verlängere: <b>${hl(w.ext)}</b>. Jetzt hörst du das <b>${w.L}</b> deutlich. Also schreibst du <b>${w.word}</b>.`;
+const gapHTML=(g,fill)=>g.replace('_',`<span class="gap${fill?' filled':''}" id="gap">${fill||''}</span>`);
+function letterTask(list,sentence){const w=parseW(pick(list));const opts=[w.L,PAIR[w.L]].sort();
+  return{text:sentence?'Welcher Buchstabe fehlt im Tunwort?':'Welcher Buchstabe fehlt?',gap:w.g,emoji:w.em,sent:sentence,answer:w.L,choices:opts,full:sentence?w.g.replace('_',w.L):w.word,hint:H_VERL,explain:exVerl(w),way:`${hl(w.ext)} → <b>${w.L}</b>`}}
+const ALLW=()=>[...W_DT,...W_GK,...W_BP];
+const LESSONSD4=[
+{id:'verlaengern',num:1,title:'Verlängern',short:'Verlängern',icon:'stretch',c1:'#14B8A6',c2:'#7C3AED',
+ intro:'b oder p? d oder t? g oder k? Wort verlängern!',badge:{name:'Verlängerungs-Profi',sym:'↔'},
+ stages:[
+  {title:'d oder t?',mode:'letters',gen(){return letterTask(W_DT)}},
+  {title:'g oder k?',mode:'letters',gen(){return letterTask(W_GK)}},
+  {title:'b oder p?',mode:'letters',gen(){return letterTask(W_BP)}},
+  {title:'Tunwörter verlängern',mode:'letters',gen(){return letterTask(W_VERB,true)}},
+  {title:'Richtig-Fang',mode:'catch',gen(){const all=shuffle(ALLW().map(parseW));const ok=all[0],bad=all.slice(1,4);
+    return{text:'Fange das Wort, das <b>richtig</b> geschrieben ist!',answer:ok.word,choices:shuffle([ok.word,...bad.map(w=>w.wrong)]),hint:H_VERL,explain:`${exVerl(ok)}<br>Die anderen Wörter sind falsch geschrieben: ${bad.map(w=>`${w.wrong} → <b>${w.word}</b>`).join(', ')}.`}}},
+  {title:'Stimmt das?',mode:'tf',gen(){const w=parseW(pick(ALLW())),ok=Math.random()<.5;
+    return{text:'Ist das Wort richtig geschrieben?',visual:`<div class="emoji-pic">${w.em}</div>`,statement:ok?w.word:w.wrong,answer:ok,hint:H_VERL,explain:exVerl(w)}}}
+ ],
+ terms:[['Verlängern','Du machst ein Wort länger. Dann hörst du den letzten Buchstaben deutlich.','Hund → Hunde'],['Auslaut','Der letzte Laut eines Wortes. Am Ende klingen b, d, g wie p, t, k.','Korb klingt wie „Korp“.'],['Nomen verlängern','Bilde die Mehrzahl.','der Zwerg → die Zwerge'],['Adjektiv verlängern','Setze ein Nomen dahinter.','gelb → die gelbe Banane'],['Verb verlängern','Nimm die Grundform mit -en.','er gräbt → graben']],
+ life:['Im Diktat und im Aufsatz weniger Fehler machen','Glückwunschkarten, Briefe und Nachrichten schreiben, die alle gut lesen können','Du kannst dir selbst helfen, wenn du unsicher bist, ganz ohne Wörterbuch','Eine Einkaufsliste richtig schreiben: Brot, Honig, Quark']}
+];
+const SOON_D4=[['Ableiten mit ä und äu','Bäume → Baum, Hände → Hand',2],['s-Laute: s, ss oder ß','Fluss, Fuß, Hose',3],['Dehnungs-h und lange Vokale','fahren, Biene, Meer',4],['Zeichensetzung','',5]];
+/* ---------- Zeichensetzung ---------- */
+const S_END=['Luna spielt im Garten_|.','Wie heißt dein Hund_|?','Pass auf_|!','Hast du die Hausaufgaben gemacht_|?','Komm sofort her_|!','Heute ist Montag_|.','Wann beginnt die Pause_|?','Das ist ja toll_|!','Wo wohnst du_|?','Mia malt ein Bild_|.','Hilfe_|!','Kannst du mir helfen_|?','Der Bus kommt gleich_|.','Sei bitte leise_|!','Warum bellt Luna_|?','Ich lese gern Bücher_|.','Was machst du am Wochenende_|?','Wir fahren morgen ans Meer_|.','Hör auf damit_|!','Wer hat meinen Stift_|?'];
+const S_AUFZ=['Luna mag Knochen, Bälle, Stöcke und Leckerli.','Im Garten blühen Rosen, Tulpen, Narzissen und Veilchen.','Ich packe Hefte, Stifte, ein Lineal und die Brotdose ein.','Mia, Ben, Lea und Tom spielen Fußball.','Zum Frühstück gibt es Brot, Butter, Honig oder Müsli.','Auf dem Bauernhof sehen wir Kühe, Pferde, Schafe und Ziegen.','Luna rennt, springt, bellt und wedelt mit dem Schwanz.','Unsere Lieblingsfarben sind Türkis, Blau, Grün und Lila.','Am Montag, am Mittwoch und am Freitag habe ich Sport.','Opa kauft Mehl, Eier, Zucker und Milch.','Der Clown ist lustig, bunt und laut.','Willst du Saft, Wasser oder Tee?','Lena und Paul gehen in den Zoo.','Ich esse gern Äpfel und Birnen.','Möchtest du Eis oder Kuchen?'];
+const S_NS_HINTEN=['Ich glaube, dass Luna Hunger hat.','Wir bleiben drinnen, weil es stark regnet.','Mia fragt, ob sie mitspielen darf.','Luna freut sich, wenn wir spazieren gehen.','Ben lachte laut, als er den Clown sah.','Lea geht nach draußen, obwohl es kalt ist.','Papa erklärt es langsam, damit ich es verstehe.','Ich putze die Zähne, bevor ich ins Bett gehe.','Wir essen Kuchen, nachdem wir gespielt haben.','Opa liest Zeitung, während Oma kocht.','Luna wartet an der Tür, bis Tom nach Hause kommt.','Ich weiß nicht, wo mein Schuh ist.','Erkläre mir, wie das Spiel geht.','Tom fragt, warum der Himmel blau ist.','Wir rufen dich an, sobald wir da sind.','Nimm einen Schirm mit, falls es regnet.','Ich weiß, was du dir wünschst.','Sag mir, wann der Film beginnt.','Mia wohnt hier, seit sie ein Baby war.','Wir gehen nicht hinaus, da es gewittert.','Weißt du, wer das Fenster geöffnet hat?','Es ist schön, dass du da bist.'];
+const S_NS_VORN=['Weil es regnet, bleiben wir drinnen.','Wenn die Sonne scheint, gehen wir baden.','Als Luna den Ball sah, rannte sie los.','Obwohl Ben müde war, spielte er weiter.','Bevor wir essen, waschen wir die Hände.','Nachdem die Schule aus war, gingen wir heim.','Während Mia malt, singt sie ein Lied.','Sobald es klingelt, packen wir ein.','Dass du gewonnen hast, freut mich sehr.','Ob es morgen schneit, weiß niemand.','Falls du Hunger hast, gibt es Brot.','Damit Luna nicht friert, bekommt sie eine Decke.','Seit wir Luna haben, gehen wir oft spazieren.','Wo der Schatz liegt, weiß nur der Pirat.','Wer zuerst kommt, darf anfangen.','Da es schon spät ist, gehen wir nach Hause.','Wie das Spiel geht, erklärt dir Lea.'];
+const S_BW=['Ich weiß nicht, ___ ich mitkommen darf.|ob|weil,damit,obwohl','Wir bleiben im Haus, ___ es stürmt.|weil|ob,damit,dass','Lea zieht eine Jacke an, ___ sie nicht friert.|damit|ob,obwohl,als','Ben spielt draußen, ___ es regnet.|obwohl|damit,dass,ob','Ich freue mich, ___ du da bist.|dass|ob,obwohl,damit','___ ich klein war, hatte ich einen Teddy.|Als|Ob,Damit,Dass','Mama fragt, ___ ich Hunger habe.|ob|weil,obwohl,damit','Ich putze die Zähne, ___ ich schlafen gehe.|bevor|ob,obwohl,dass','Tom weiß nicht, ___ sein Ranzen ist.|wo|weil,dass,damit','Kannst du mir zeigen, ___ das geht?|wie|weil,damit,obwohl','Wir warten, ___ der Bus kommt.|bis|ob,obwohl,damit','Oma singt, ___ sie kocht.|während|ob,damit,dass','Lisa fragt, ___ die Sonne untergeht.|wann|weil,damit,obwohl','Wir gehen baden, ___ die Sonne scheint.|wenn|ob,obwohl,damit','Nimm eine Mütze mit, ___ es kalt wird.|falls|ob,obwohl,dass'];
+const CONJ=['dass','weil','ob','wenn','als','obwohl','damit','bevor','nachdem','während','bis','seit','sobald','falls','da','wo','wie','warum','was','wann','wer'];
+const H_AUFZ='Bei einer Aufzählung trennst du die einzelnen Dinge mit einem Komma. Vor „und“ und „oder“ steht kein Komma.';
+const H_NS='Ein Nebensatz beginnt oft mit einem Bindewort wie dass, weil, ob, wenn, als, obwohl, damit, bevor, nachdem, während, bis, seit, sobald, falls, da oder einem Fragewort wie wo, wie, warum, was, wann, wer. Das gebeugte Verb steht am Ende des Nebensatzes. Zwischen Hauptsatz und Nebensatz steht ein Komma.';
+const showC=s=>s.replace(/,/g,'<b class="hl">,</b>');
+function commaParse(s){const raw=s.split(' '),commas=[];const tokens=raw.map((w,i)=>{if(i<raw.length-1&&w.endsWith(',')){commas.push(i);return w.slice(0,-1)}return w});return{tokens,commas}}
+function nsExplain(s){const {tokens,commas}=commaParse(s);let c=tokens.find((w,i)=>CONJ.includes(w.toLowerCase())&&(i===0||commas.includes(i-1)));c=c?c.toLowerCase():'';return `${c?`„<b>${c}</b>“ leitet den Nebensatz ein. `:''}Das Verb steht am Ende des Nebensatzes. Darum kommt zwischen Hauptsatz und Nebensatz ein Komma:<br>${showC(s)}`}
+function aufzExplain(s){const {commas}=commaParse(s);return commas.length?`Die Teile der Aufzählung werden mit Komma getrennt, vor „und“ oder „oder“ steht keins:<br>${showC(s)}`:`Hier werden nur zwei Dinge mit „und“ oder „oder“ verbunden. Dann steht kein Komma:<br>${s}`}
+function commaTask(list,kind){const s=pick(list),{tokens,commas}=commaParse(s);
+  return{text:kind==='aufz'?'Setze die Kommas in der Aufzählung. Tippe zwischen die Wörter.':'Wo fehlt das Komma? Tippe zwischen die Wörter.',tokens,answer:commas.join(','),full:showC(s),hint:kind==='aufz'?H_AUFZ:H_NS,explain:kind==='aufz'?aufzExplain(s):nsExplain(s),way:kind==='aufz'?aufzExplain(s):nsExplain(s)}}
+function wrongCommas(s){const {tokens,commas}=commaParse(s);const opts=[];
+  if(commas.length)opts.push(()=>{const drop=pick(commas);return commas.filter(c=>c!==drop)});
+  const und=tokens.findIndex((w,i)=>i>0&&(w==='und'||w==='oder'));if(und>0&&!commas.includes(und-1))opts.push(()=>[...commas,und-1]);
+  const free=tokens.slice(0,-1).map((_,i)=>i).filter(i=>!commas.includes(i)&&i!==0);if(free.length)opts.push(()=>[...commas,pick(free)]);
+  const set=pick(opts)().sort((a,b)=>a-b);return tokens.map((w,i)=>w+(set.includes(i)&&i<tokens.length-1?',':'')).join(' ')}
+const LESSON_ZS={id:'zeichen',num:5,title:'Zeichensetzung',short:'Zeichen',icon:'punct',c1:'#2563EB',c2:'#7C3AED',
+ intro:'Satzschlusszeichen und Kommas bei Aufzählungen und Nebensätzen',badge:{name:'Komma-Profi',sym:'?!'},
+ stages:[
+  {title:'Punkt, Frage, Ausruf',mode:'letters',gen(){const [g,L]=pick(S_END).split('|');const why={'.':'Ein Aussagesatz endet mit einem Punkt.','?':'Eine Frage endet mit einem Fragezeichen.','!':'Eine Aufforderung, ein Befehl oder ein Ausruf endet mit einem Ausrufezeichen.'}[L];
+    return{text:'Welches Satzzeichen gehört ans Ende?',gap:g,sent:true,answer:L,choices:['.','?','!'],full:g.replace('_',L),hint:'Erzählt der Satz etwas? Dann Punkt. Fragt er etwas? Dann Fragezeichen. Ruft oder befiehlt er etwas? Dann Ausrufezeichen.',explain:`${why}<br>${g.replace('_',`<b class="hl">${L}</b>`)}`,way:why}}},
+  {title:'Komma bei Aufzählungen',mode:'comma',gen(){return commaTask(S_AUFZ,'aufz')}},
+  {title:'Komma vor dem Nebensatz',mode:'comma',gen(){return commaTask(S_NS_HINTEN,'ns')}},
+  {title:'Nebensatz vorne',mode:'comma',gen(){return commaTask(Math.random()<.75?S_NS_VORN:S_NS_HINTEN,'ns')}},
+  {title:'Bindewort-Ballons',mode:'balloons',gen(){const [s,a,w]=pick(S_BW).split('|');const full=s.replace('___',a);
+    return{text:'Welches Bindewort passt in die Lücke?',sub:`<span style="font-size:clamp(1.3rem,3.6vw,2rem);color:var(--ink)">${s.replace('___','<span class="gap" style="min-width:2.4em"></span>')}</span>`,answer:a,choices:shuffle([a,...w.split(',')]),full:showC(full),hint:H_NS,explain:`„${a}“ passt. ${nsExplain(full)}`}}},
+  {title:'Kommas richtig?',mode:'tf',gen(){const s=pick(Math.random()<.4?S_AUFZ:[...S_NS_HINTEN,...S_NS_VORN]),ok=Math.random()<.5,aufz=S_AUFZ.includes(s);
+    return{text:'Stimmen die Kommas in diesem Satz?',statement:`<span style="font-size:clamp(1.3rem,3.6vw,2rem)">${ok?s:wrongCommas(s)}</span>`,answer:ok,hint:aufz?H_AUFZ:H_NS,explain:aufz?aufzExplain(s):nsExplain(s)}}}
+ ],
+ terms:[['Satzschlusszeichen','Punkt, Fragezeichen oder Ausrufezeichen am Ende eines Satzes.','Ich male. Malst du? Mal mit!'],['Aufzählung','Mehrere Dinge hintereinander. Dazwischen steht ein Komma, vor „und“ und „oder“ nicht.','Äpfel, Birnen und Bananen'],['Hauptsatz','Ein Satz, der allein stehen kann. Das Verb steht an zweiter Stelle.','Wir bleiben drinnen.'],['Nebensatz','Ein Satz, der nicht allein stehen kann. Das gebeugte Verb steht am Ende.','…, weil es regnet.'],['Bindewort (Konjunktion)','Ein Wort, das den Nebensatz einleitet.','dass, weil, ob, wenn, als, obwohl, damit, bevor, nachdem, während, bis, seit, sobald, falls, da'],['Fragewort als Einleitung','Auch Fragewörter können einen Nebensatz einleiten.','Ich weiß nicht, wo mein Schuh ist.']],
+ life:['Ein Komma kann Leben retten: „Wir essen, Opa!“ ist etwas ganz anderes als „Wir essen Opa!“','Deine Nachrichten und Briefe werden leichter zu lesen','Beim Vorlesen weißt du, wo du eine kleine Pause machst','Im Aufsatz und im Diktat gibt es weniger Fehler']};
+LESSONSD4.push(LESSON_ZS);
+SOON_D4.splice(SOON_D4.findIndex(x=>x[0]==='Zeichensetzung'),1);
+function renderComma(t){const sel=new Set();
+  $('#play').innerHTML=`<div class="csent">${t.tokens.map((w,i)=>`<span class="tok">${w}</span>${i<t.tokens.length-1?`<button class="cslot" data-i="${i}" aria-label="Komma nach ${w}"></button>`:''}`).join('')}</div><button class="btn green" id="cdone" style="align-self:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;margin-right:6px"><path d="M5 12l5 5 9-10"/></svg>Fertig</button><p class="tip">Tippe auf ein Kästchen, um ein Komma zu setzen. Nochmal tippen nimmt es weg.${t.hint===H_AUFZ?' Manchmal ist gar kein Komma nötig.':''}</p>`;
+  $('#play').querySelectorAll('.cslot').forEach(b=>b.onclick=()=>{if(G.locked)return;const i=+b.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);b.classList.toggle('on');sfx('tap')});
+  $('#cdone').onclick=()=>{if(G.locked)return;submit([...sel].sort((a,b)=>a-b).join(','))};G.keyHandler=null}
+/* ---------- Abzeichen ---------- */
+const BADGES=[
+ {id:'start',name:'Wort-Starter',desc:'Erste Etappe geschafft',c:'#14B8A6',sym:'Aa'},
+ {id:'clean',name:'Adlerauge',desc:'Eine Etappe ohne Fehler',c:'#2563EB',sym:'✓'},
+ {id:'fast',name:'Blitz-Schreiber',desc:'Eine Etappe blitzschnell',c:'#7C3AED',sym:'⚡'},
+ {id:'stay',name:'Dranbleiber',desc:'Nach einem Fehler weitergemacht und geschafft',c:'#22C55E',sym:'♥'},
+ {id:'detektiv',name:'Wort-Detektiv',desc:'6 Rechtschreib-Etappen geschafft',c:'#2563EB',sym:'?'},
+ ...LESSONSD4.map(L=>({id:'L_'+L.id,name:L.badge.name,desc:`Lektion „${L.title}“ komplett`,c:L.c1,sym:L.badge.sym}))];
+function badgeSVG(b,got){const c=got?b.c:'#C9D3E6';return `<svg viewBox="0 0 100 124" aria-label="Abzeichen ${b.name}"><path d="M30 72 L18 118 L34 108 L44 122 L52 80Z" fill="${c}" opacity=".75"/><path d="M70 72 L82 118 L66 108 L56 122 L48 80Z" fill="${c}" opacity=".75"/><circle cx="50" cy="50" r="42" fill="${c}" stroke="${got?'#FFC83D':'#E6EAF4'}" stroke-width="7"/><circle cx="50" cy="50" r="31" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="5 5" opacity=".6"/><text x="50" y="${b.sym.length>1?63:65}" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="${b.sym.length>1?34:40}" fill="#fff">${got?b.sym:'?'}</text></svg>`}
+function awardBadges(p,L,stars,per,lim,complete){if(WK()!=='k4d')return[];p.badges=p.badges||{};const out=[];const give=id=>{if(!p.badges[id]){p.badges[id]=Date.now();out.push(BADGES.find(b=>b.id===id))}};
+  give('start');if(G.mistakes===0)give('clean');if(per<=lim)give('fast');if(G.mistakes>0)give('stay');
+  if(LESSONSD4.reduce((a,X)=>a+lessonDone(p,X),0)>=6)give('detektiv');if(complete)give('L_'+L.id);save();return out}
+function badgeGrid(p){const has=(p.badges||{});return `<div class="abz-grid">${BADGES.map(b=>`<div class="abz ${has[b.id]?'':'locked'}">${badgeSVG(b,has[b.id])}<h4>${b.name}</h4><p>${b.desc}</p></div>`).join('')}</div>`}
 const WORLDS={
  k3:{lessons:LESSONS3,name:'Luna',eyebrow:'Klasse 3 · 1. Halbjahr · nach „Denken und Rechnen 3“',title:'Lunas Lektionen',
    pose:{idle:'img/luna-sitzt.png',happy:'img/luna-springt.png',sad:'img/luna-denkt.png',win:'img/luna-pokal.png'},head:'img/luna-kopf.png',alt:'Luna, der Hund',
@@ -835,8 +962,13 @@ const WORLDS={
  k5:{lessons:LESSONS5,name:'Biker',eyebrow:'Klasse 5 · nach „Lambacher Schweizer 5“, Baden-Württemberg',title:'Biker-Lektionen',
    pose:{idle:'img/biker-rad.png',happy:'img/biker-jubel.png',sad:'img/biker-denkt.png',win:'img/biker-daumen.png'},head:'img/biker-kopf.png',alt:'Der Mountainbiker',
    start:['Helm auf, los geht’s!','Auf die Strecke!','Du schaffst das!'],praise:['Stark!','Volltreffer!','Sauber!','Richtig!','Top!','Läuft!'],cheer:['Volle Fahrt voraus!','Läuft bei dir!','Starke Leistung!','Weiter so!','Nächster Checkpoint!'],
-   blitz:[[0,1],[0,3],[1,1],[1,2],[1,3],[2,1],[2,3],[2,5]]}
+   blitz:[[0,1],[0,3],[1,1],[1,2],[1,3],[2,1],[2,3],[2,5]]},
+ k4d:{lessons:LESSONSD4,name:'Luna',eyebrow:'Deutsch Klasse 4 · Rechtschreibung und Zeichensetzung',title:'Lunas Schreib-Werkstatt',deutsch:true,
+   pose:{idle:'img/luna-sitzt.png',happy:'img/luna-springt.png',sad:'img/luna-denkt.png',win:'img/luna-pokal.png'},head:'img/luna-kopf.png',alt:'Luna, der Hund',
+   start:['Wuff! Auf geht’s!','Ich glaub an dich!','Lass uns Wörter knacken!'],praise:['Super!','Richtig geschrieben!','Wuff, genau!','Spitze!','Toll!','Klasse!'],cheer:['Du bist ein Wort-Detektiv!','Weiter so!','Wuff wuff!','Noch ein Knochen!','Das war richtig gut!'],
+   blitz:[[0,0],[0,1],[0,2],[0,3],[0,5],[1,0],[1,1],[1,2],[1,3],[1,5]]}
 };
+const DE=()=>!!WD().deutsch;
 const WK=()=>(S.active!=null&&P().world)||'k3';
 const WD=()=>WORLDS[WK()];
 function setWorld(k){if(S.active!=null){P().world=k;save()}LESSONS=WORLDS[k].lessons}
@@ -861,7 +993,7 @@ function showStart(editIdx=null){
     if(!p.name||editIdx===i)return `<div class="profile" style="border-color:${p.color}33"><div class="avatar" style="background:${p.color}">${i+1}</div><small>${i===0?'Wer spielt?':'Zweites Kind (freiwillig)'}</small><input id="nm${i}" maxlength="16" placeholder="Name eingeben" value="${esc(p.name)}" autocomplete="off"><div class="row"><button class="btn green" data-save="${i}">Speichern</button>${p.name?`<button class="btn soft" data-reset="${i}">Fortschritt löschen</button>`:''}${i===1&&p.name?`<button class="btn soft" data-del="1">Entfernen</button>`:''}${p.name||i===1?`<button class="btn soft" data-cancel>Abbrechen</button>`:''}</div></div>`;
     const done=LESSONS.reduce((a,L)=>a+(lessonDone(p,L)===6?1:0),0);
     return `<div class="profile" style="border-color:${p.color}"><button class="edit" data-edit="${i}">Ändern</button><div class="avatar" style="background:${p.color}">${esc(p.name[0].toUpperCase())}</div><h3>${esc(p.name)}</h3><small>${done} von ${LESSONS.length} Pokalen</small><button class="btn" data-go="${i}" style="background:${p.color};box-shadow:0 5px 0 #0003">Los geht's!</button></div>`}).join('');
-  setScreen(`<section class="hello">${luna('luna-big idle-anim')}<div><p class="eyebrow">Mathe-Abenteuer für Klasse 3 bis 8</p><h1>Rechenreise mit <em>Luna</em></h1><p class="lead">Luna sammelt Puzzleteile. Für jede geschaffte Etappe gibt es ein Teil, und sechs Teile ergeben einen Pokal. Wer spielt heute?</p><div class="profiles">${cards}</div></div></section>`);
+  setScreen(`<section class="hello">${luna('luna-big idle-anim')}<div><p class="eyebrow">Mathe Klasse 3 bis 8 · Deutsch Klasse 4</p><h1>Rechenreise mit <em>Luna</em></h1><p class="lead">Luna sammelt Puzzleteile. Für jede geschaffte Etappe gibt es ein Teil, und sechs Teile ergeben einen Pokal. Wer spielt heute?</p><div class="profiles">${cards}</div></div></section>`);
   app.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>{const i=+b.dataset.save,v=$('#nm'+i).value.trim();if(!v){$('#nm'+i).focus();return}S.profiles[i].name=v;save();sfx('bark');showStart()});
   app.querySelectorAll('input').forEach(inp=>inp.onkeydown=e=>{if(e.key==='Enter')inp.parentElement.querySelector('[data-save]').click()});
   app.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>showStart(+b.dataset.edit));
@@ -873,19 +1005,23 @@ function showStart(editIdx=null){
 function showLevels(){
   setScreen(`<div class="map-head"><div><p class="eyebrow">Hallo ${esc(P().name)}!</p><h2>Welche Klasse?</h2></div></div>
   <div class="levels"><button class="level" id="lv3">${luna()}<div><h3>Klasse 3 und 4</h3><p>Mit Luna, dem Hund mit den zwei verschiedenen Schlappohren.</p><p><b>Klasse 3, 1. Halbjahr:</b> 6 Lektionen</p></div></button>
+  <button class="level" id="lv4d">${luna('','happy','k4d')}<div><h3 style="color:var(--tuerkis)">Deutsch Klasse 4</h3><p>Rechtschreibung und Zeichensetzung mit Luna.</p><p><b>Mit Puzzle-Pokalen und Abzeichen:</b> ${LESSONSD4.length} Lektionen, mehr folgen</p></div></button>
   <button class="level" id="lv5">${luna('','idle','k5')}<div><h3 style="color:var(--lila)">Klasse 5 bis 8</h3><p>Mit dem Mountainbiker.</p><p><b>Klasse 5, nach Lambacher Schweizer:</b> ${LESSONS5.length} Lektionen</p></div></button></div>`);
   $('#lv3').onclick=()=>{sfx('tap');setWorld('k3');showMap()};
   $('#lv5').onclick=()=>{sfx('tap');setWorld('k5');showMap()};
+  $('#lv4d').onclick=()=>{sfx('tap');setWorld('k4d');showMap()};
 }
 function showMap(){
   const p=P();
-  const cards=LESSONS.map((L,i)=>{const d=lessonDone(p,L);return `<button class="lesson-card" data-l="${i}"><span class="num" style="background:${L.c1}">${i+1}</span>${trophy(L,p.prog[L.id]||[],{cls:'mini'})}<h3>${L.title}</h3><div class="meta"><span>${L.intro}</span></div><div class="meta"><span>${d===6?'Pokal gewonnen!':d+' von 6 Teilen'}</span></div><div class="bar"><i style="width:${d/6*100}%;background:linear-gradient(90deg,${L.c1},${L.c2})"></i></div></button>`}).join('');
+  const cardList=LESSONS.map((L,i)=>{const d=lessonDone(p,L);return [L.num||i+1,`<button class="lesson-card" data-l="${i}"><span class="num" style="background:${L.c1}">${L.num||i+1}</span>${trophy(L,p.prog[L.id]||[],{cls:'mini'})}<h3>${L.title}</h3><div class="meta"><span>${L.intro}</span></div><div class="meta"><span>${d===6?'Pokal gewonnen!':d+' von 6 Teilen'}</span></div><div class="bar"><i style="width:${d/6*100}%;background:linear-gradient(90deg,${L.c1},${L.c2})"></i></div></button>`]});
+  if(DE())SOON_D4.forEach(([t,x,n])=>cardList.push([n,`<div class="lesson-card soon"><span class="num" style="background:#A5B1CC">${n}</span><div class="soon-ic">?</div><h3>${t}</h3><div class="meta"><span>${x}</span></div><div class="meta"><span>Kommt bald</span></div></div>`]));
+  const cards=cardList.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join(''),soon='';
   const best=p['blitz'+WK()]||(WK()==='k3'?p.blitz:null);
   setScreen(`<button class="back" id="bk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Klasse wählen</button>
-  <div class="map-head"><div><p class="eyebrow">${WD().eyebrow}</p><h2>${WD().title}</h2></div>${luna('mapchar idle-anim','idle')}<span class="chip ghost"><svg viewBox="0 0 60 60"><use href="#cup"/></svg>${LESSONS.filter(L=>lessonDone(p,L)===6).length} von ${LESSONS.length} Pokalen</span></div>
-  <div class="lessons">${cards}</div>
+  <div class="map-head"><div><p class="eyebrow">${WD().eyebrow}</p><h2>${WD().title}</h2></div>${luna('mapchar idle-anim','idle')}<span class="chip ghost"><svg viewBox="0 0 60 60"><use href="#cup"/></svg>${LESSONS.filter(L=>lessonDone(p,L)===6).length} von ${LESSONS.length} Pokalen</span>${DE()?`<button class="chip ghost" id="abzChip" style="border:0">${badgeSVG(BADGES[0],1).replace('<svg ','<svg style="width:22px;height:26px" ')}${Object.keys(p.badges||{}).length} von ${BADGES.length} Abzeichen</button>`:''}</div>
+  <div class="lessons">${cards}${soon}</div>
   <div class="bonus"><svg viewBox="0 0 60 60"><circle cx="30" cy="33" r="22" fill="#fff"/><circle cx="30" cy="33" r="17" fill="none" stroke="#7C3AED" stroke-width="3"/><path d="M30 33V21M30 33l8 5" stroke="#2563EB" stroke-width="4" stroke-linecap="round"/><rect x="25" y="4" width="10" height="7" rx="2" fill="#fff"/></svg><div class="grow"><h3>Bonus: Stoppuhr-Runde</h3><p>10 gemischte Aufgaben. Wie schnell schaffst du sie? Es gibt keine Zeitgrenze.${best?` Deine Bestzeit: <b>${fmtTime(best)}</b>`:''}</p></div><button class="btn soft" id="blitz">Starten</button></div>`);
-  $('#bk').onclick=showLevels;
+  $('#bk').onclick=showLevels;if($('#abzChip'))$('#abzChip').onclick=()=>{sfx('tap');showShelf()};
   app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{sfx('tap');showLesson(+b.dataset.l)});
   $('#blitz').onclick=()=>startGame(null,null);
 }
@@ -893,7 +1029,7 @@ function showLesson(li){
   const L=LESSONS[li],p=P(),got=p.prog[L.id]||[];const next=L.stages.findIndex((_,i)=>!got[i]);
   const st=L.stages.map((s,i)=>{const m=MODES[s.mode];return `<button class="stage ${i===next?'next':''}" data-s="${i}"><span class="mode-ic" style="background:${m[1]}">${m[2]}</span><span><h4>${i+1}. ${s.title}</h4><small>${m[0]}</small></span><span class="stars">${got[i]?starRow(got[i]):''}</span></button>`}).join('');
   setScreen(`<button class="back" id="bk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Alle Lektionen</button>
-  <div class="map-head"><div><p class="eyebrow">Lektion ${li+1}</p><h2>${L.title}</h2></div></div>
+  <div class="map-head"><div><p class="eyebrow">Lektion ${L.num||li+1}</p><h2>${L.title}</h2></div></div>
   <div class="lesson-wrap"><div class="puzzle-box"><div class="pz-row">${luna('pzchar idle-anim',got.filter(Boolean).length===6?'win':'happy')}${trophy(L,got,{cls:'big-trophy'})}</div><p>${got.filter(Boolean).length===6?'Pokal komplett!':`${got.filter(Boolean).length} von 6 Puzzleteilen`}</p>${got.some(Boolean)?`<button class="back" id="resetL" style="margin-top:8px;color:var(--ink-soft)">Lektion neu starten</button>`:''}</div><div class="stages">${st}</div></div>`);
   $('#bk').onclick=showMap;
   if($('#resetL'))$('#resetL').onclick=e=>{const b=e.currentTarget;if(b.dataset.sure){delete P().prog[L.id];save();showLesson(li)}else{b.dataset.sure=1;b.textContent='Puzzleteile dieser Lektion wirklich löschen?';b.style.color='var(--rot)'}};
@@ -903,7 +1039,7 @@ function showShelf(){
   const p=P();
   setScreen(`<button class="back" id="bk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Zu den Lektionen</button>
   <div class="map-head"><div><p class="eyebrow">${esc(p.name)}s Sammlung</p><h2>Pokal-Regal</h2></div>${luna('mapchar','win')}</div>
-  <div class="shelf">${LESSONS.map(L=>{const d=lessonDone(p,L);return `<div class="slot">${trophy(L,p.prog[L.id]||[])}<h3>${L.title}</h3><p>${d===6?'Gewonnen!':d+' von 6 Teilen'}</p></div>`}).join('')}</div>`);
+  <div class="shelf">${LESSONS.map(L=>{const d=lessonDone(p,L);return `<div class="slot">${trophy(L,p.prog[L.id]||[])}<h3>${L.title}</h3><p>${d===6?'Gewonnen!':d+' von 6 Teilen'}</p></div>`}).join('')}</div>${DE()?`<h2 class="shelf-h">Abzeichen</h2>${badgeGrid(p)}`:''}`);
   $('#bk').onclick=showMap;
 }
 $('#shelfBtn').onclick=()=>{if(S.active!=null){sfx('tap');showShelf()}};
@@ -920,19 +1056,19 @@ function startGame(li,si){
   setScreen(`<div class="game-top"><button class="iconbtn" id="quit" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
    <div class="track" id="track"><div class="lane"></div>${Array.from({length:G.need},(_,i)=>`<span class="stop" id="st${i}" style="left:calc(34px + (100% - 68px) * ${(i+1)/G.need})"><svg viewBox="0 0 120 50"><use href="#bone-grey"/></svg></span>`).join('')}<span class="runner" id="runner" style="left:34px">${lunaHead()}</span></div></div>
    <div class="game-main"><div class="luna-side"><div class="bubble" id="bubble">${blitz?'Los, so schnell du kannst!':pick(WD().start)}</div><div id="lunaBox" style="width:100%;display:flex;justify-content:center">${luna('idle-anim')}</div></div>
-   <div style="min-width:0"><div class="tools"><button class="tool" id="tWay"><svg viewBox="0 0 24 24"><use href="#bulb"/></svg>Rechenweg</button><button class="tool" id="tTerms">Aa Fachbegriffe</button>${blitz?'':`<button class="tool" id="tLife">Wofür brauche ich das?</button>`}<button class="tool skip" id="tSkip">Überspringen ›</button></div><div class="task-card" id="card"></div></div></div>`);
+   <div style="min-width:0"><div class="tools"><button class="tool" id="tWay"><svg viewBox="0 0 24 24"><use href="#bulb"/></svg>${DE()?'Erklärung':'Rechenweg'}</button><button class="tool" id="tTerms">Aa Fachbegriffe</button>${blitz?'':`<button class="tool" id="tLife">Wofür brauche ich das?</button>`}<button class="tool skip" id="tSkip">Überspringen ›</button></div><div class="task-card" id="card"></div></div></div>`);
   $('#tWay').onclick=showWay;$('#tTerms').onclick=showTerms;if($('#tLife'))$('#tLife').onclick=showLife;$('#tSkip').onclick=showSkip;
   $('#quit').onclick=()=>{blitz?showMap():showLesson(li)};
   nextTask(false);
 }
-function curGen(){ if(G.blitz){const [l,s]=pick(WD().blitz);return LESSONS[l].stages[s].gen.call(LESSONS[l].stages[s])} const st=LESSONS[G.li].stages[G.si];return st.gen.call(st)}
-function curMode(t){return G.blitz?'input':LESSONS[G.li].stages[G.si].mode}
+function curGen(){ if(G.blitz){const [l,s]=pick(WD().blitz),st=LESSONS[l].stages[s],t=st.gen.call(st);if(DE())t._mode=st.mode;return t} const st=LESSONS[G.li].stages[G.si];return st.gen.call(st)}
+function curMode(t){return G.blitz?(t._mode||'input'):LESSONS[G.li].stages[G.si].mode}
 function nextTask(retry){
   closeOverlays();stopAnim();G.locked=false;
   const t=curGen();t.retry=retry;G.task=t;{const l=$('#lunaBox .luna');if(l&&!l.classList.contains('happy')){l.querySelector('img').src=WD().pose.idle;l.className='luna idle-anim'}}const mode=curMode(t);
   const badge=retry?`<span class="badge retry">Noch einmal so ähnlich</span>`:`<span class="badge">${G.blitz?'Stoppuhr-Runde':LESSONS[G.li].stages[G.si].title} · Aufgabe ${G.done+1} von ${G.need}</span>`;
   $('#card').innerHTML=`${badge}<div class="task-text">${t.text}</div>${t.sub?`<div class="task-sub">${t.sub}</div>`:''}${t.visual?`<div class="visual">${t.visual}</div>`:''}<div class="play" id="play"></div>`;
-  ({input:renderInput,balloons:renderBalloons,catch:renderCatch,compare:renderCompare,tf:renderTF,line:renderLine,wallet:renderWallet})[mode](t);
+  ({input:renderInput,balloons:renderBalloons,catch:renderCatch,compare:renderCompare,tf:renderTF,line:renderLine,wallet:renderWallet,letters:renderLetters,comma:renderComma})[mode](t);
 }
 const fmtV=(t,v)=>typeof v==='number'?(t.unit?`${fmtN(v)} ${t.unit}`:fmtN(v)):String(v);
 function renderInput(t){
@@ -945,12 +1081,18 @@ function renderInput(t){
   G.keyHandler=e=>{if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key==='Backspace')press('del');else if(e.key==='Enter')press('ok')};
 }
 document.addEventListener('keydown',e=>{if(G&&G.keyHandler&&$('#ans')&&!document.querySelector('.sheet-bg,.modal'))G.keyHandler(e)});
+const SPEEDS=[.4,.6,.8,1,1.3,1.7,2.2];
+const spdIdx=()=>{const p=S.active!=null?P():null;const i=p&&p.speedIdx!=null?p.speedIdx:3;return Math.max(0,Math.min(SPEEDS.length-1,i))};
+const spd=()=>SPEEDS[spdIdx()];
+function speedBar(){const i=spdIdx();return `<div class="speedbar" id="speedbar"><button class="btn soft" data-sp="-1" ${i===0?'disabled':''}><svg viewBox="0 0 24 24" width="22" height="22"><ellipse cx="12" cy="13" rx="7" ry="5" fill="#22C55E"/><circle cx="20" cy="12" r="2.6" fill="#22C55E"/><path d="M7 17v3M16 17v3" stroke="#15803D" stroke-width="2.4" stroke-linecap="round"/><path d="M8 11q4-5 8 0" stroke="#15803D" stroke-width="1.6" fill="none"/></svg>langsamer</button><span class="lvl" aria-label="Tempo ${i+1} von ${SPEEDS.length}">${SPEEDS.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</span><button class="btn soft" data-sp="1" ${i===SPEEDS.length-1?'disabled':''}>schneller<svg viewBox="0 0 24 24" width="22" height="22"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="#FFC83D" stroke="#B87708" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>`}
+function wireSpeed(onChange){const bar=$('#speedbar');if(!bar)return;bar.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{if(S.active==null)return;P().speedIdx=Math.max(0,Math.min(SPEEDS.length-1,spdIdx()+ +b.dataset.sp));save();sfx('tap');bar.outerHTML=speedBar();wireSpeed(onChange);onChange&&onChange()})}
 function renderBalloons(t){
-  $('#play').innerHTML=`<div class="balloons">${t.choices.map((v,i)=>`<button class="balloon b${i%4}" style="--d:${-i*.7}s" data-i="${i}"><span style="${String(fmtV(t,v)).length>6?`font-size:${Math.max(.95,1.7-(String(fmtV(t,v)).length-6)*.15)}rem`:''}">${fmtV(t,v)}</span></button>`).join('')}</div><p class="tip">Tippe auf den richtigen Ballon.</p>`;
+  $('#play').innerHTML=`<div class="balloons">${t.choices.map((v,i)=>`<button class="balloon b${i%4}" style="--d:${-i*.7}s" data-i="${i}"><span style="${String(fmtV(t,v)).length>6?`font-size:${Math.max(.95,1.7-(String(fmtV(t,v)).length-6)*.15)}rem`:''}">${fmtV(t,v)}</span></button>`).join('')}</div><p class="tip">Tippe auf den richtigen Ballon.</p>${speedBar()}`;
+  const setB=()=>$('#play .balloons').style.setProperty('--spd',spd());setB();wireSpeed(setB);
   $('#play').querySelectorAll('.balloon').forEach(b=>b.onclick=()=>{if(G.locked)return;b.classList.add('pop');sfx('tap');const v=t.choices[+b.dataset.i];setTimeout(()=>submit(v),260)});
 }
 function renderCatch(t){
-  const play=$('#play');play.innerHTML=`<div class="catch-field" id="field"><div class="grass"></div></div><p class="tip">Tippe auf den richtigen Knochen, bevor er im Gras landet.</p>`;
+  const play=$('#play');play.innerHTML=`<div class="catch-field" id="field"><div class="grass"></div></div><p class="tip">Tippe auf den richtigen Knochen, bevor er im Gras landet.</p>${speedBar()}`;wireSpeed();
   const field=$('#field'),W=field.clientWidth,H=field.clientHeight,n=t.choices.length,bw=Math.min(130,W/n-10),bh=bw*50/120;
   const lanes=shuffle([...Array(n).keys()]);
   const items=t.choices.map((v,i)=>{const el=document.createElement('button');el.className='fall-bone';el.style.width=bw+'px';el.innerHTML=`<svg viewBox="0 0 120 50"><use href="#bone"/></svg><span style="font-size:${String(fmtV(t,v)).length>5?Math.max(.85,1.4-(String(fmtV(t,v)).length-5)*.12):1.4}rem">${fmtV(t,v)}</span>`;field.appendChild(el);
@@ -958,7 +1100,7 @@ function renderCatch(t){
     el.onclick=()=>{if(G.locked)return;stopAnim();el.classList.add('caught');sfx('tap');setTimeout(()=>submit(v),200)};return it});
   let last=performance.now();
   const step=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;
-    items.forEach(it=>{it.y+=it.sp*dt;if(it.y>H-bh-20){it.y=-bh-Math.random()*60}it.el.style.transform=`translate(${it.x}px,${it.y}px) rotate(${Math.sin(now/500+it.ph)*10}deg)`});
+    items.forEach(it=>{it.y+=it.sp*spd()*dt;if(it.y>H-bh-20){it.y=-bh-Math.random()*60}it.el.style.transform=`translate(${it.x}px,${it.y}px) rotate(${Math.sin(now/500+it.ph)*10}deg)`});
     raf=requestAnimationFrame(step)};
   raf=requestAnimationFrame(step);
 }
@@ -978,6 +1120,11 @@ function renderLine(t){
     let v=L.min+(x-50)/900*(L.max-L.min);v=Math.round(v/L.snap)*L.snap;v=Math.max(L.min,Math.min(L.max,v));
     const X=50+(v-L.min)/(L.max-L.min)*900;const pin=$('#pin');pin.style.opacity=1;pin.style.transform=`translate(${X}px,0px)`;G.locked=true;sfx('tap');
     setTimeout(()=>{G.locked=false;submit(v)},650)});
+}
+function renderLetters(t){
+  $('#play').innerHTML=`${t.emoji?`<div class="emoji-pic">${t.emoji}</div>`:''}<div class="gapword ${t.sent?'sent':''}">${gapHTML(t.gap)}</div><div class="letter-row">${t.choices.map((c,i)=>`<button class="btn ${['','lila','green'][i%3]}" data-c="${c}">${c}</button>`).join('')}</div><p class="tip">Tippe auf den passenden Buchstaben.</p>`;
+  $('#play').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{if(G.locked)return;const g=$('#gap');g.textContent=b.dataset.c;g.classList.add('filled');sfx('tap');setTimeout(()=>submit(b.dataset.c),380)});
+  G.keyHandler=null;
 }
 function renderWallet(t){
   const PURSE=[500,200,100,50,20,10,5,2,1];let tbl=[];
@@ -1000,7 +1147,7 @@ function submit(v){
     setTimeout(()=>{if(G.done>=G.need)finish();else nextTask(false)},1150)}
   else{G.mistakes++;sfx('no');lunaReact('sad');$('#bubble').textContent='Nicht schlimm, wir üben das!';feedback(t,v)}
 }
-function ansText(t){if(typeof t.answer==='boolean')return t.answer?'Stimmt':'Stimmt nicht';if(t.a!=null)return `${fmtN(t.a)} ${t.answer} ${fmtN(t.b)}`;if(t.item)return euro(t.answer);return fmtV(t,t.answer)}
+function ansText(t){if(t.full)return t.full;if(typeof t.answer==='boolean')return t.answer?'Stimmt':'Stimmt nicht';if(t.a!=null)return `${fmtN(t.a)} ${t.answer} ${fmtN(t.b)}`;if(t.item)return euro(t.answer);return fmtV(t,t.answer)}
 function feedback(t,v){
   const ex=typeof t.explain==='function'?t.explain(v):t.explain;
   const d=document.createElement('div');d.className='sheet-bg';
@@ -1010,13 +1157,13 @@ function feedback(t,v){
 function sheet(html){closeOverlays();const d=document.createElement('div');d.className='sheet-bg';d.innerHTML=`<div class="sheet" role="dialog">${html}</div>`;d.addEventListener('click',e=>{if(e.target===d)d.remove()});document.body.appendChild(d);d.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{sfx('tap');d.remove()});return d}
 function wayText(t){return t.way||(typeof t.explain==='function'?'':t.explain)||''}
 function showWay(){if(!G||!G.task||G.locked)return;sfx('tap');const t=G.task;
-  const d=sheet(`<div class="sh-head">${luna('mini','sad')}<h3>So rechnest du</h3></div><div class="hint"><svg viewBox="0 0 24 24"><use href="#bulb"/></svg><span>${t.hint}</span></div><p class="explain way">${wayText(t)}</p><p class="explain" style="font-size:.95rem">Diese Aufgabe kennst du jetzt. Probier gleich eine ähnliche selbst, das zählt nicht als Fehler.</p><button class="btn" id="wayNext">Ähnliche Aufgabe probieren</button>`);
+  const d=sheet(`<div class="sh-head">${luna('mini','sad')}<h3>${DE()?'So geht’s':'So rechnest du'}</h3></div><div class="hint"><svg viewBox="0 0 24 24"><use href="#bulb"/></svg><span>${t.hint}</span></div><p class="explain way">${wayText(t)}</p><p class="explain" style="font-size:.95rem">Diese Aufgabe kennst du jetzt. Probier gleich eine ähnliche selbst, das zählt nicht als Fehler.</p><button class="btn" id="wayNext">Ähnliche Aufgabe probieren</button>`);
   d.querySelector('#wayNext').onclick=()=>{sfx('tap');nextTask(true)}}
 function curLessonFor(){if(!G.blitz)return LESSONS[G.li];return null}
 function showTerms(){sfx('tap');const list=G.blitz?LESSONS.flatMap(L=>L.terms||[]):(curLessonFor().terms||[]);
-  sheet(`<div class="sh-head">${luna('mini','idle')}<h3>Fachbegriffe</h3></div><div class="terms">${list.map(([w,e,x])=>`<div class="term"><b>${w}</b><span>${e}</span>${x?`<em>${x}</em>`:''}</div>`).join('')}</div><button class="btn soft" data-close>Weiter rechnen</button>`)}
+  sheet(`<div class="sh-head">${luna('mini','idle')}<h3>Fachbegriffe</h3></div><div class="terms">${list.map(([w,e,x])=>`<div class="term"><b>${w}</b><span>${e}</span>${x?`<em>${x}</em>`:''}</div>`).join('')}</div><button class="btn soft" data-close>${DE()?'Weiter üben':'Weiter rechnen'}</button>`)}
 function showLife(){sfx('tap');const L=curLessonFor();
-  sheet(`<div class="sh-head">${luna('mini','happy')}<h3>Wofür brauche ich das?</h3></div><p class="explain" style="margin:0">${L.title} hilft dir im Alltag zum Beispiel so:</p><ul class="life">${(L.life||[]).map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn soft" data-close>Weiter rechnen</button>`)}
+  sheet(`<div class="sh-head">${luna('mini','happy')}<h3>Wofür brauche ich das?</h3></div><p class="explain" style="margin:0">${L.title} hilft dir im Alltag zum Beispiel so:</p><ul class="life">${(L.life||[]).map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn soft" data-close>${DE()?'Weiter üben':'Weiter rechnen'}</button>`)}
 function showSkip(){if(!G||G.locked)return;sfx('tap');
   const d=sheet(`<div class="sh-head">${luna('mini','idle')}<h3>Überspringen</h3></div><p class="explain" style="margin:0">Kein Problem, das zählt nicht als Fehler. ${G.blitz?'':'Wenn du das Thema noch nicht kennst, kannst du die ganze Etappe auslassen und später wiederkommen.'}</p><div class="row" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="skOne">Andere Aufgabe</button>${G.blitz?'':`<button class="btn lila" id="skAll">Ganze Etappe überspringen</button>`}<button class="btn soft" data-close>Doch weiter</button></div>`);
   d.querySelector('#skOne').onclick=()=>{sfx('tap');nextTask(false)};
@@ -1032,10 +1179,12 @@ function finish(){
   const stars=G.mistakes===0?3:G.mistakes<=2?2:1,isNew=!arr[G.si];arr[G.si]=Math.max(arr[G.si]||0,stars);save();
   const complete=arr.filter(Boolean).length===6;
   const nextIdx=L.stages.findIndex((_,i)=>!arr[i]);
-  const secs=(Date.now()-G.t0)/1000,per=secs/G.need,lim=/schriftlich|Geschichten|Diagramme/i.test(L.stages[G.si].title)?45:20;
-  const speed=per<=lim?`<div class="speed"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="#FFC83D" stroke="#B87708" stroke-width="1.5" stroke-linejoin="round"/></svg><span><b>${pick(['Blitzschnell!','Turbo-Tempo!','Wow, so schnell!'])}</b> Du hast die Etappe in nur ${fmtTime(secs*1000)} geschafft. ${WK()==='k3'?'Luna ist mächtig stolz auf dich!':'Der Biker ist beeindruckt!'}</span></div>`:per<=lim*1.6?`<div class="speed calm"><span><b>Zügig gerechnet!</b> Das ging flott: ${fmtTime(secs*1000)}.</span></div>`:'';
+  const secs=(Date.now()-G.t0)/1000,per=secs/G.need,lim=/schriftlich|Geschichten|Diagramme|Komma|Nebensatz/i.test(L.stages[G.si].title)?45:20;
+  const speed=per<=lim?`<div class="speed"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="#FFC83D" stroke="#B87708" stroke-width="1.5" stroke-linejoin="round"/></svg><span><b>${pick(['Blitzschnell!','Turbo-Tempo!','Wow, so schnell!'])}</b> Du hast die Etappe in nur ${fmtTime(secs*1000)} geschafft. ${WK()!=='k5'?'Luna ist mächtig stolz auf dich!':'Der Biker ist beeindruckt!'}</span></div>`:per<=lim*1.6?`<div class="speed calm"><span><b>Zügig gerechnet!</b> Das ging flott: ${fmtTime(secs*1000)}.</span></div>`:'';
+  const nb=awardBadges(p,L,stars,per,lim,complete);
+  const nbHTML=nb.length?`<div class="new-abz">${nb.map(b=>`<div class="one">${badgeSVG(b,1)}<span>Neues Abzeichen!<br>${b.name}<small>${b.desc}</small></span></div>`).join('')}</div>`:'';
   sfx('piece');confetti(per<=lim?160:60);if(per<=lim)setTimeout(()=>sfx('win'),700);
-  modal(`<h2>${isNew?'Puzzleteil gewonnen!':'Etappe geschafft!'}</h2><div style="display:flex;align-items:flex-end;gap:10px;justify-content:center">${luna('happy','happy')}${trophy(L,arr,{cls:'trophy-show',reveal:isNew?G.si:undefined})}</div><div class="bigstars">${starRow(stars,46)}</div>${speed}<p style="margin:0;color:var(--ink-soft);font-weight:700">${G.mistakes?`Du hast ${G.mistakes} Aufgabe${G.mistakes>1?'n':''} noch einmal geübt. Gut drangeblieben!`:'Alles beim ersten Versuch richtig!'}</p><div class="row"><button class="btn soft" id="m1">Zur Lektion</button>${!complete&&nextIdx>=0?`<button class="btn green" id="m2">Nächste Etappe</button>`:''}</div>`);
+  modal(`<h2>${isNew?'Puzzleteil gewonnen!':'Etappe geschafft!'}</h2><div style="display:flex;align-items:flex-end;gap:10px;justify-content:center">${luna('happy','happy')}${trophy(L,arr,{cls:'trophy-show',reveal:isNew?G.si:undefined})}</div><div class="bigstars">${starRow(stars,46)}</div>${speed}${nbHTML}<p style="margin:0;color:var(--ink-soft);font-weight:700">${G.mistakes?`Du hast ${G.mistakes} Aufgabe${G.mistakes>1?'n':''} noch einmal geübt. Gut drangeblieben!`:'Alles beim ersten Versuch richtig!'}</p><div class="row"><button class="btn soft" id="m1">Zur Lektion</button>${!complete&&nextIdx>=0?`<button class="btn green" id="m2">Nächste Etappe</button>`:''}</div>`);
   $('#m1').onclick=()=>showLesson(G.li);
   if($('#m2'))$('#m2').onclick=()=>startGame(G.li,nextIdx);
   if(complete&&isNew)setTimeout(()=>{closeOverlays();sfx('win');confetti(220);
