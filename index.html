@@ -561,6 +561,7 @@ const ICON={
  plusminus:c=>`<svg viewBox="0 0 100 100" width="100" height="100"><path d="M30 14v40M10 34h40M58 74h34" stroke="${c}" stroke-width="12" stroke-linecap="round"/></svg>`,
  times:c=>`<svg viewBox="0 0 100 100" width="100" height="100"><path d="M24 24 L76 76 M76 24 L24 76" stroke="${c}" stroke-width="14" stroke-linecap="round"/></svg>`,
  punct:c=>`<svg viewBox="0 0 100 100" width="100" height="100"><text x="50" y="72" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="62" fill="${c}">.,?!</text></svg>`,
+ umlaut:c=>`<svg viewBox="0 0 100 100" width="100" height="100"><text x="50" y="70" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="60" fill="${c}">äu</text></svg>`,
  stretch:c=>`<svg viewBox="0 0 100 100" width="100" height="100"><text x="50" y="52" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="44" fill="${c}">Aa</text><path d="M14 76H86M14 76l12-10M14 76l12 10M86 76l-12-10M86 76l-12 10" stroke="${c}" stroke-width="8" stroke-linecap="round" fill="none"/></svg>`,
  divide:c=>`<svg viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="26" r="11" fill="${c}"/><circle cx="50" cy="74" r="11" fill="${c}"/></svg>`
 };
@@ -941,6 +942,39 @@ function renderComma(t){const sel=new Set();
   $('#play').innerHTML=`<div class="csent">${t.tokens.map((w,i)=>`<span class="tok">${w}</span>${i<t.tokens.length-1?`<button class="cslot" data-i="${i}" aria-label="Komma nach ${w}"></button>`:''}`).join('')}</div><button class="btn green" id="cdone" style="align-self:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;margin-right:6px"><path d="M5 12l5 5 9-10"/></svg>Fertig</button><p class="tip">Tippe auf ein Kästchen, um ein Komma zu setzen. Nochmal tippen nimmt es weg.${t.hint===H_AUFZ?' Manchmal ist gar kein Komma nötig.':''}</p>`;
   $('#play').querySelectorAll('.cslot').forEach(b=>b.onclick=()=>{if(G.locked)return;const i=+b.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);b.classList.toggle('on');sfx('tap')});
   $('#cdone').onclick=()=>{if(G.locked)return;submit([...sel].sort((a,b)=>a-b).join(','))};G.keyHandler=null}
+/* ---------- Ableiten ä/äu ---------- */
+const A_AE=['H_nde|ä|die Hand|✋','B_lle|ä|der Ball|⚽','_pfel|ä|der Apfel|🍎','Gl_ser|ä|das Glas|🥛','N_chte|ä|die Nacht|🌙','Bl_tter|ä|das Blatt|🍃','K_lte|ä|kalt|🧊','W_rme|ä|warm|🔥','L_nder|ä|das Land|🗺️','G_rten|ä|der Garten|🌷','Z_hne|ä|der Zahn|🦷','R_der|ä|das Rad|🚲','Schr_nke|ä|der Schrank|🗄️','K_mme|ä|der Kamm|💇','V_ter|ä|der Vater|👨','M_nner|ä|der Mann|👨','S_fte|ä|der Saft|🧃','G_rtner|ä|der Garten|🧑‍🌾','j_hrlich|ä|das Jahr|📅','K_se|ä|? (Merkwort)|🧀'];
+const A_E=['F_nster|e||🪟','B_cher|e||🥤','T_ller|e||🍽️','B_tt|e||🛏️','N_st|e||🪺','Z_lt|e||⛺','W_tter|e||🌦️','F_ld|e||🌾','H_rbst|e||🍂','_nte|e||🦆','K_rze|e||🕯️','B_rg|e||⛰️','H_md|e||👕','St_rn|e||⭐','G_ld|e||💰'];
+const A_AEU=['B_me|äu|der Baum|🌳','H_ser|äu|das Haus|🏠','M_se|äu|die Maus|🐭','L_fer|äu|laufen|🏃','Tr_me|äu|der Traum|💭','Z_ne|äu|der Zaun|🚧','Str_cher|äu|der Strauch|🌿','B_che|äu|der Bauch|','R_ber|äu|rauben|🦹','Kr_ter|äu|das Kraut|🌿','B_erin|äu|der Bauer|👩‍🌾','Geb_de|äu|bauen|🏢','Ger_sch|äu|rauschen|🔊','s_bern|äu|sauber|🧽','Schl_che|äu|der Schlauch|🧯'];
+const A_EU=['F_er|eu||🔥','n_|eu||✨','t_er|eu||💶','_le|eu||🦉','B_le|eu||🤕','H_|eu||🌾','Fr_de|eu||😊','Spielz_g|eu||🧸','B_tel|eu||👝','_ro|eu||💶'];
+const A_VERB=['Luna l_ft schnell.|äu|laufen|🐕','Opa f_hrt Auto.|ä|fahren|🚗','Die Katze schl_ft.|ä|schlafen|🐈','Mia tr_gt den Korb.|ä|tragen|🧺','Der Elefant ist st_rker.|ä|stark|🐘','Im Winter ist es k_lter.|ä|kalt|❄️','Tom f_ngt den Ball.|ä|fangen|⚾','Der Zug ist l_nger als der Bus.|ä|lang|🚆','Lena w_scht ab.|ä|waschen|🍽️','Das Haus ist _lter als die Schule.|ä|alt|🏚️','Sie s_bert den Tisch.|äu|sauber|🧽','Papa h_lt die Leiter.|ä|halten|🪜','Der Wind bl_st kräftig.|ä|blasen|🌬️','Ich h_lfe dir.|e||🤝','Wir l_rnen Englisch.|e||📚','Ben g_ht nach Hause.|e||🏠','Das ist ein n_es Rad.|eu||🚲','Ich fr_e mich.|eu||😊'];
+const A_OTHER={'ä':'e','e':'ä','äu':'eu','eu':'äu'};
+const H_ABL='Klingt es wie e oder eu? Suche ein verwandtes Wort mit a oder au. Gibt es eins, schreibst du ä oder äu (Hände → Hand, Bäume → Baum). Gibt es keins, schreibst du meistens e oder eu.';
+const capF=(g,x)=>g.startsWith('_')?x[0].toUpperCase()+x.slice(1):x;
+const parseA=s=>{const [g,L,base,em]=s.split('|');return{g,L,base,em,word:g.replace('_',capF(g,L)),wrong:g.replace('_',capF(g,A_OTHER[L]))}};
+const exAbl=w=>w.L==='ä'||w.L==='äu'?(w.base.startsWith('?')?`<b>${w.word}</b> ist ein Merkwort: Es hat kein verwandtes Wort mit a, schreibt sich aber trotzdem mit ä.`:`Verwandtes Wort mit ${w.L==='ä'?'a':'au'}: <b>${w.base}</b>. Darum schreibst du <b>${w.word}</b> mit ${w.L}.`):`Es gibt kein verwandtes Wort mit ${w.L==='e'?'a':'au'}. Darum schreibst du <b>${w.word}</b> mit ${w.L}.`;
+function ablTask(list,sent){const w=parseA(pick(list)),opts=[w.L,A_OTHER[w.L]].sort((a,b)=>a.length-b.length||(a<b?-1:1)).map(x=>capF(w.g,x));
+  return{text:sent?'Was gehört in die Lücke?':'Was fehlt: '+opts.join(' oder ')+'?',gap:w.g,emoji:w.em,sent,answer:capF(w.g,w.L),choices:opts,full:w.word,hint:H_ABL,explain:exAbl(w),way:exAbl(w)}}
+const mix=(a,b,p)=>Math.random()<p?a:b;
+const LESSON_ABL={id:'ableiten',num:2,title:'Ableiten mit ä und äu',short:'Ableiten',icon:'umlaut',c1:'#22C55E',c2:'#14B8A6',
+ intro:'e oder ä? eu oder äu? Verwandte Wörter suchen!',badge:{name:'Ableitungs-Ass',sym:'ä'},
+ stages:[
+  {title:'ä oder e?',mode:'letters',gen(){return ablTask(mix(A_AE,A_E,.65))}},
+  {title:'äu oder eu?',mode:'letters',gen(){return ablTask(mix(A_AEU,A_EU,.65))}},
+  {title:'Verwandte finden',mode:'balloons',gen(){const pool=[...A_AE,...A_AEU].map(parseA).filter(w=>!w.base.startsWith('?')),w=pick(pool);const others=shuffle([...new Set(pool.map(x=>x.base))].filter(b=>b!==w.base)).slice(0,3);
+    return{text:`Welches verwandte Wort hilft dir bei <b>${w.word}</b>?`,visual:`<div class="emoji-pic">${w.em}</div>`,answer:w.base,choices:shuffle([w.base,...others]),hint:H_ABL,explain:exAbl(w)}}},
+  {title:'Tunwörter und Adjektive',mode:'letters',gen(){const [g,L,base,em]=pick(A_VERB).split('|');const opts=[L,A_OTHER[L]].sort((a,b)=>a.length-b.length||(a<b?-1:1)).map(x=>capF(g,x));const full=g.replace('_',capF(g,L));
+    const ex=base?`Verwandtes Wort mit ${L==='ä'?'a':'au'}: <b>${base}</b>. Darum ${L}.<br>${full}`:`Es gibt kein verwandtes Wort mit ${L==='e'?'a':'au'}. Darum ${L}.<br>${full}`;
+    return{text:'Was gehört in die Lücke?',gap:g,emoji:em,sent:true,answer:capF(g,L),choices:opts,full,hint:H_ABL,explain:ex,way:ex}}},
+  {title:'Richtig-Fang',mode:'catch',gen(){const all=shuffle([...A_AE,...A_E,...A_AEU,...A_EU].map(parseA));const ok=all[0],bad=all.slice(1,4);
+    return{text:'Fange das Wort, das <b>richtig</b> geschrieben ist!',answer:ok.word,choices:shuffle([ok.word,...bad.map(w=>w.wrong)]),hint:H_ABL,explain:`${exAbl(ok)}<br>Richtig wären auch: ${bad.map(w=>`<b>${w.word}</b>`).join(', ')}.`}}},
+  {title:'Stimmt das?',mode:'tf',gen(){const w=parseA(pick([...A_AE,...A_E,...A_AEU,...A_EU])),ok=Math.random()<.5;
+    return{text:'Ist das Wort richtig geschrieben?',visual:`<div class="emoji-pic">${w.em}</div>`,statement:ok?w.word:w.wrong,answer:ok,hint:H_ABL,explain:exAbl(w)}}}
+ ],
+ terms:[['Ableiten','Du suchst ein verwandtes Wort aus der Wortfamilie. Es zeigt dir, wie man schreibt.','Bäume → Baum'],['Umlaut','ä, ö und ü. Ein ä entsteht oft aus a, ein äu aus au.','Hand → Hände, Haus → Häuser'],['Wortfamilie','Wörter mit dem gleichen Wortstamm gehören zusammen.','fahren, Fahrrad, er fährt'],['Merkwort','Ein Wort, das man sich einfach merken muss.','Käse, Bär, Mädchen']],
+ life:['Du schreibst Wörter wie Häuser oder Bäume richtig, ohne nachzuschlagen','Bei neuen Wörtern kannst du dir selbst helfen: Gibt es ein Wort mit a oder au?','Weniger Fehler im Diktat und in Briefen']};
+LESSONSD4.push(LESSON_ABL);
+SOON_D4.splice(SOON_D4.findIndex(x=>x[0].startsWith('Ableiten')),1);
 /* ---------- Abzeichen ---------- */
 const BADGES=[
  {id:'start',name:'Wort-Starter',desc:'Erste Etappe geschafft',c:'#14B8A6',sym:'Aa'},
@@ -966,7 +1000,7 @@ const WORLDS={
  k4d:{lessons:LESSONSD4,name:'Luna',eyebrow:'Deutsch Klasse 4 · Rechtschreibung und Zeichensetzung',title:'Lunas Schreib-Werkstatt',deutsch:true,
    pose:{idle:'img/luna-sitzt.png',happy:'img/luna-springt.png',sad:'img/luna-denkt.png',win:'img/luna-pokal.png'},head:'img/luna-kopf.png',alt:'Luna, der Hund',
    start:['Wuff! Auf geht’s!','Ich glaub an dich!','Lass uns Wörter knacken!'],praise:['Super!','Richtig geschrieben!','Wuff, genau!','Spitze!','Toll!','Klasse!'],cheer:['Du bist ein Wort-Detektiv!','Weiter so!','Wuff wuff!','Noch ein Knochen!','Das war richtig gut!'],
-   blitz:[[0,0],[0,1],[0,2],[0,3],[0,5],[1,0],[1,1],[1,2],[1,3],[1,5]]}
+   blitz:[[0,0],[0,1],[0,2],[0,3],[0,5],[1,0],[1,1],[1,2],[1,3],[1,5],[2,0],[2,1],[2,3],[2,5]]}
 };
 const DE=()=>!!WD().deutsch;
 const WK=()=>(S.active!=null&&P().world)||'k3';
@@ -1014,13 +1048,14 @@ function showLevels(){
 function showMap(){
   const p=P();
   const cardList=LESSONS.map((L,i)=>{const d=lessonDone(p,L);return [L.num||i+1,`<button class="lesson-card" data-l="${i}"><span class="num" style="background:${L.c1}">${L.num||i+1}</span>${trophy(L,p.prog[L.id]||[],{cls:'mini'})}<h3>${L.title}</h3><div class="meta"><span>${L.intro}</span></div><div class="meta"><span>${d===6?'Pokal gewonnen!':d+' von 6 Teilen'}</span></div><div class="bar"><i style="width:${d/6*100}%;background:linear-gradient(90deg,${L.c1},${L.c2})"></i></div></button>`]});
-  if(DE())SOON_D4.forEach(([t,x,n])=>cardList.push([n,`<div class="lesson-card soon"><span class="num" style="background:#A5B1CC">${n}</span><div class="soon-ic">?</div><h3>${t}</h3><div class="meta"><span>${x}</span></div><div class="meta"><span>Kommt bald</span></div></div>`]));
+  if(DE())SOON_D4.forEach(([t,x,n])=>cardList.push([n,`<div class="lesson-card soon" data-soon="1"><span class="num" style="background:#A5B1CC">${n}</span><div class="soon-ic">?</div><h3>${t}</h3><div class="meta"><span>${x}</span></div><div class="meta"><span>Kommt bald</span></div></div>`]));
   const cards=cardList.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join(''),soon='';
   const best=p['blitz'+WK()]||(WK()==='k3'?p.blitz:null);
   setScreen(`<button class="back" id="bk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Klasse wählen</button>
   <div class="map-head"><div><p class="eyebrow">${WD().eyebrow}</p><h2>${WD().title}</h2></div>${luna('mapchar idle-anim','idle')}<span class="chip ghost"><svg viewBox="0 0 60 60"><use href="#cup"/></svg>${LESSONS.filter(L=>lessonDone(p,L)===6).length} von ${LESSONS.length} Pokalen</span>${DE()?`<button class="chip ghost" id="abzChip" style="border:0">${badgeSVG(BADGES[0],1).replace('<svg ','<svg style="width:22px;height:26px" ')}${Object.keys(p.badges||{}).length} von ${BADGES.length} Abzeichen</button>`:''}</div>
   <div class="lessons">${cards}${soon}</div>
   <div class="bonus"><svg viewBox="0 0 60 60"><circle cx="30" cy="33" r="22" fill="#fff"/><circle cx="30" cy="33" r="17" fill="none" stroke="#7C3AED" stroke-width="3"/><path d="M30 33V21M30 33l8 5" stroke="#2563EB" stroke-width="4" stroke-linecap="round"/><rect x="25" y="4" width="10" height="7" rx="2" fill="#fff"/></svg><div class="grow"><h3>Bonus: Stoppuhr-Runde</h3><p>10 gemischte Aufgaben. Wie schnell schaffst du sie? Es gibt keine Zeitgrenze.${best?` Deine Bestzeit: <b>${fmtTime(best)}</b>`:''}</p></div><button class="btn soft" id="blitz">Starten</button></div>`);
+  app.querySelectorAll('[data-soon]').forEach(b=>b.onclick=()=>{sfx('tap');sheet(`<div class="sh-head">${luna('mini','idle')}<h3>Kommt bald!</h3></div><p class="explain" style="margin:0">Diese Lektion baut Luna gerade noch. Spiel solange die anderen Lektionen.</p><button class="btn soft" data-close>OK</button>`)});
   $('#bk').onclick=showLevels;if($('#abzChip'))$('#abzChip').onclick=()=>{sfx('tap');showShelf()};
   app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{sfx('tap');showLesson(+b.dataset.l)});
   $('#blitz').onclick=()=>startGame(null,null);
